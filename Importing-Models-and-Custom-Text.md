@@ -20,7 +20,7 @@ if (IsButtonHeld(EventPlayer(), Button.Interact))
     if (cubeEffects == null)
     {
         // Create the effect
-        cubeEffects = ShowWireframe(cube, AllPlayers(), location, 1, EffectRev.VisibleToPositionAndRadius, true);
+        cubeEffects = ShowWireframe(cube, AllPlayers(), location, Vector(0, 0, 0), 1, EffectRev.VisibleToPositionAndRadius, true);
     }
 }
 
@@ -156,10 +156,11 @@ rule("Destroy Cube")
 
 Models can be imported into Overwatch using the `ShowWireframe` method.
 
-ShowWireframe(**Model** Model, **Player** Visible To, **Vector** Location, **Number** Scale, **EffectRev** Reevaluation **const bool** Get Effect IDs)
+ShowWireframe(**Model** Model, **Player** Visible To, **Vector** Location, **Vector** Rotation, **Number** Scale, **EffectRev** Reevaluation **const bool** Get Effect IDs)
 - *Model*: The variable containing the model constant.
 - *Visible To*: The players the model is visible to.
 - *Location*: The location the model will be displayed.
+- *Rotation*: The rotation of the model as a directional vector. If it is a vector constant, the rotation will be pre-calulated and will consume less server load (much less).
 - *Scale*: The scale of the model.
 - *Reevaluation*: Specifies which of this methods inputs will be continuously reevaluated, the model will keep asking for and using new values from reevaluated inputs.
 - *Get Effect IDs*: If true, the method will return the effect IDs used to create the model. Use DestroyEffectArray() to destroy the effect. This is a boolean constant.
@@ -193,7 +194,7 @@ rule: "Create Ball"
     SetStatus(dummy, null, Status.Invincible, 9999);
 
     // Create the effect
-    ShowWireframe(ballModel, AllPlayers(), PositionOf(dummy) + Vector(0, 0.75, 0), 1, EffectRev.VisibleToPositionAndRadius, false);
+    ShowWireframe(ballModel, AllPlayers(), PositionOf(dummy) + Vector(0, 0.75, 0), Vector(0, 0, 0), 1, EffectRev.VisibleToPositionAndRadius, false);
 }
 
 rule: "TP to arena"
