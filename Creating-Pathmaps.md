@@ -12,6 +12,7 @@ To start, import the workshop code `TABSX` and enable the map you want to create
 | `Acknowledge`                | Create segments between all selected nodes.  |
 | `Crouch + Acknowledge`       | Deletes segments between all selected nodes. |
 | `Voice Line Up`              | Compile Pathmap.                             |
+| `Hello`                      | Update shown nodes.                          |
 
 ## Creating the path
 Pathfinding will move between the nodes. If 2 nodes are connected by a segment, pathfinding will move between them. Press `Ultimate` to create some nodes.
@@ -20,6 +21,9 @@ To connect the segments so pathfinding will move between them, select both of th
 <img src="https://i.imgur.com/poxQpPe.jpg"/>
 If multiple nodes are selected, segments will be created between all of them. 
 <img src="https://i.imgur.com/yTUvsLB.jpg"/>
+
+---
+Because of the limited amount of effects that can be shown, only some nodes are shown at a time. Press `Hello` to update the nodes shown around you.
 
 ## Compiling
 After completing your path map, press `Voice Line Up` to compile. This should display 2 messages: `building ...` followed by `downloaded!`. Open the inspector and copy the CSV values on the global variable target.
@@ -79,3 +83,7 @@ if (IsCommunicating(EventPlayer(), Communication.Acknowledge))
 
 macro LookingAtSpot(): RayCastHitPosition(EyePosition(), Destination(EyePosition(), FacingDirectionOf(), 100), null, null, false);
 ```
+
+---
+
+If you want to edit a `.pathmap` file, drop the file into `Deltinteger.exe` which will generate workshop code that can be used to edit the file. Follow the compiling steps again to save.
