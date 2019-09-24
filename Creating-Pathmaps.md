@@ -1,6 +1,6 @@
 Pathmaps can be created to customize pathfinding.
 
-To start, import the workshop code `GSZQV` and enable the map you want to create a pathmap for.
+To start, import the workshop code `TM779` and enable the map you want to create a pathmap for.
 
 ## Controls
 | Key                          | Action                                       |
