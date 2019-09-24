@@ -26,8 +26,8 @@ If multiple nodes are selected, segments will be created between all of them.
 Because of the limited amount of effects that can be shown, only some nodes are shown at a time. Press `Hello` to update the nodes shown around you.
 
 ## Compiling
-After completing your path map, press `Voice Line Up` to compile. This should display 2 messages: `building ...` followed by `downloaded!`. Open the inspector and copy the CSV values on the global variable target.
-<img src="https://i.imgur.com/p9gv2qU.png"/>
+After completing your path map, press `Voice Line Up` to compile. This should display 2 messages: `building ...` followed by `downloaded!`. Open the inspector and copy the current CSV values on the global variable target.
+<img src="https://i.imgur.com/AkarTpD.png"/>
 Save the copied data into a new file with the `.csv` extension. Drag and drop the `.csv` file into `Deltinteger.exe`. This will create the `.pathmap` file on the same directory as the `.csv` file. The resulting file should look something like this:
 ```
 <?xml version="1.0" encoding="utf-16"?>
