@@ -143,6 +143,7 @@ Pathmaps can be created to customize pathfinding.
 To start, import the workshop code `MNGAM` and enable the map you want to create a pathmap for.
 
 ## Controls
+
 | Key                             | Action                                        |
 |---------------------------------|-----------------------------------------------|
 | `Ultimate`                      | Create node                                   |
@@ -168,6 +169,7 @@ If multiple nodes are selected, segments will be created between all of them.
 ### Attributes
 
 Press `Ability 1 (Shift)` to toggle the next segment's attribute. The "Current From" text at the top of the screen will display the current attribute.
+
 | Attribute | Description                                                              | ID |
 |-----------|--------------------------------------------------------------------------|----|
 | Normal    | Pathfinds between nodes.                                                 | 0  |
