@@ -93,7 +93,7 @@ struct/class MyType
     }
 }
 ```
-Structs are stored like arrays in the workshop. Since the workshop method `Append To Array` flattens arrays, `Append(myArray, new Struct())` will not work as expected. For structs, insead do `myArray[CountOf(myArray)] = new Struct()`. However, since `new` for classes returns references as a number, `Append(myArray, new Class())` will work as expected.
+Structs are stored like arrays in the workshop. Since the workshop method `Append To Array` flattens arrays, `Append(myArray, new Struct())` will not work as expected. For structs, instead do `myArray[CountOf(myArray)] = new Struct()`. However, since `new` for classes returns references as a number, `Append(myArray, new Class())` will work as expected.
 
 ## Class Memory Handling
 A maximum of 1000 classes can be allocated at a time. 
