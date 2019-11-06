@@ -1,6 +1,6 @@
 # Pathfinding
-
 #### Horizon Demo
+https://www.youtube.com/watch?v=MXabjsMDmEs
 <details>
 <summary>Full OSTW code</summary>
 
@@ -54,7 +54,7 @@ if (IsPathfindStuck(EventPlayer(), 1))
 ```
 </details>
 
-Workshop import code: **MEWCG**
+Workshop import code: **PPN5C**
 
 ---
 
@@ -140,7 +140,7 @@ Parameters:
 
 Pathmaps can be created to customize pathfinding.
 
-To start, import the workshop code `MNGAM` and enable the map you want to create a pathmap for.
+To start, import the workshop code `PJY86` and enable the map you want to create a pathmap for.
 
 ## Controls
 
@@ -168,14 +168,14 @@ If multiple nodes are selected, segments will be created between all of them.
 
 ### Attributes
 
-Press `Ability 1 (Shift)` to toggle the next segment's attribute. The "Current From" text at the top of the screen will display the current attribute.
+Press `Ability 1 (Shift)` to toggle the next segment's attribute. The "Attribute" text at the top of the screen will display the current attribute.
 
 | Attribute | Description                                                              | ID |
 |-----------|--------------------------------------------------------------------------|----|
 | Normal    | Pathfinds between nodes.                                                 | 0  |
 | One-way   | Pathfinds only from the first selected node to the second selected node. | 1  |
 
-<img src="https://i.imgur.com/z5nMfGB.png"/>
+<img src="https://i.imgur.com/WrzBF6o.png"/>
 
 One-way nodes will have a purple marker indicating the direction it is going.
 
@@ -185,7 +185,7 @@ One-way nodes will have a purple marker indicating the direction it is going.
 Because of the limited amount of effects that can be shown, only some nodes are shown at a time. Press `Hello` to update the nodes shown around you.
 
 ## Compiling
-After completing your path map, press `Voice Line Up` to compile. This should display 2 messages: `building ...` followed by `downloaded!`. Open the inspector and click `copy current CSV values` on the `GLOBAL` variable target. Due to a workshop bug, sometimes CSV values won't update unless you scroll the current action number slider.
+After completing your path map, press `Voice Line Up` to compile. This will display 2 messages: `Compiling...` followed by `Compile Finished!`. Open the inspector and click `copy current CSV values` on the `GLOBAL` variable target. Due to a workshop bug, sometimes CSV values won't update unless you scroll the current action number slider.
 <img src="https://i.imgur.com/AkarTpD.png"/>
 
 Save the copied data into a new file with the `.csv` extension. Drag and drop the `.csv` file into `Deltinteger.exe`. This will create the `.pathmap` file on the same directory as the `.csv` file. The resulting file should look something like this:
