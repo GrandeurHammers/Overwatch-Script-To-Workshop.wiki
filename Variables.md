@@ -70,7 +70,7 @@ rule: "DoThing"
 
 ## Overriding Workshop ID
 
-Variables defined at the `rule level` and `inside blocks` can have an ID that will switch their order in the workshop. The following example will give the variable `myVar` the id `5`.
+Variables defined at the [rule level](#rule-level) and [inside blocks](#inside-blocks) can have an ID that will switch their order in the workshop. The following example will give the variable `myVar` the id `5`.
 
 ```C#
 define myVar 5 = EventPlayer();
