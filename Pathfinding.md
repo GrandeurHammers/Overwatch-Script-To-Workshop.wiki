@@ -1,146 +1,41 @@
 # Pathfinding
-#### Horizon Demo
-https://www.youtube.com/watch?v=MXabjsMDmEs
-<details>
-<summary>Full OSTW code</summary>
 
-```js
-import "!Horizon.pathmap" as map;
-
-rule: "Pathfind to cursor."
-Event.OngoingPlayer
-if (IsButtonHeld(EventPlayer(), Button.Interact))
-{
-    PlayEffect(AllPlayers(), PlayEffect.BadExplosion, Color.Green, LookingAtSpot(), 0.25);
-    PathfindAll(dummies, map, LookingAtSpot());
-}
-
-define playervar dummyIndex = 0;
-define playervar lastDummy;
-define playervar addToTeam = Team.Team1;
-define playervar dummies = EmptyArray();
-
-rule: "Create dummy"
-Event.OngoingPlayer
-if (IsButtonHeld(EventPlayer(), Button.SecondaryFire))
-{
-    CreateDummyBot(Hero.Soldier76, addToTeam, dummyIndex, PositionOf(), FacingDirectionOf());
-    dummyIndex++;
-    lastDummy = LastCreatedEntity();
-    dummies = Append(dummies, lastDummy);
-
-    if (dummyIndex == 6)
-    {
-        dummyIndex = 0;
-        addToTeam = Team.Team2;
-    }
-}
-macro LookingAtSpot(): RayCastHitPosition(EyePosition(), Destination(EyePosition(), FacingDirectionOf(), 100), null, null, false);
-
-rule: "TP to dummy"
-Event.OngoingPlayer
-if (IsCommunicating(EventPlayer(), Communication.VoiceLineRight))
-{
-    Teleport(EventPlayer(), lastDummy);
-}
-
-rule: "Fix"
-Event.OngoingPlayer
-if (IsPathfindStuck(EventPlayer(), 1))
-{
-    SmallMessage(AllPlayers(), "stunned");
-    FixPathfind(EventPlayer());
-}
-```
-</details>
+[Horizon Demo](https://www.youtube.com/watch?v=MXabjsMDmEs)
 
 Workshop import code: **PPN5C**
 
----
+| Method          | Type   | Description |
+|-----------------|--------|-------------|
+| Pathfind        | Object | Pathfinds a player to the specified destination. |
+| PathfindAll     | Object | Pathfinds an array of players to the specified destination. |
+| GetPath         | Object | Returns an array of vectors forming a path from the starting point to the destination. |
+| StopPathfind    | Static | Stops pathfinding a player or array of players. |
+| IsPathfinding   | Static | Checks if the target player is currently pathfinding. |
+| IsPathfindStuck | Static | Returns true if the specified player takes longer than expected to reach the next pathfind node. |
+| FixPathfind     | Static | Fixes pathfinding for a player by teleporting them to the next node. Use in conjunction with `IsPathfindStuck()`. |
+| NextNode        | Static | Gets the position of the next node. |
+| WalkPath        | Static | Input players will walk to each position in the path. |
 
-To pathfind a player, import a `.pathmap` file with the path map data of the map you want to pathfind in. If the map you want to pathfind in is not in [modules](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/tree/master/Deltinteger/Deltinteger/Modules), see the **Creating Pathmaps** section.
+Static methods are called like `Pathmap.Method()`. Object methods are called with an object reference (shown below).
 
-```js
-import "!Horizon.pathmap" as horizonMap;
+To pathfind, import a `pathmap` file of the map you want to pathfind in. If the map you want to pathfind in is not in [modules](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/tree/master/Deltinteger/Deltinteger/Modules), see the **Creating Pathmaps** section.
 
-rule: "Pathfind to cursor."
-Event.OngoingPlayer
-if (IsButtonHeld(EventPlayer(), Button.Interact))
-{
-    PlayEffect(AllPlayers(), PlayEffect.BadExplosion, Color.Green, LookingAtSpot(), 0.25);
+```C#
+// Creates a pathmap object.
+Pathmap hanamura = new Pathmap("!Hanamura.pathmap");
 
-    // Pathfinds a single player to the spot the player is looking at.
-    Pathfind(lastDummy, horizonMap, LookingAtSpot());
+// Pathfinds a player to the specified destination.
+hanamura.Pathfind(player, destination);
 
-    // Pathfinds an array of players to the spot the player is looking at.
-    // Faster than using Pathfind on individual players.
-    PathfindAll(dummies, horizonMap, LookingAtSpot());
-}
-macro LookingAtSpot(): RayCastHitPosition(EyePosition(), Destination(EyePosition(), FacingDirectionOf(), 100), null, null, false);
-
+// Pathfinds an array of players to the specified destination. This is faster for pathfinding multiple players.
+hanamura.PathfindAll(players, destination);
 ```
-Because of how large pathmap data can get, I recommend using seperate workshop codes for each map.
-
-Methods:
-<details>
-<summary>Pathfind</summary>
-
-Moves a player to the specified position by pathfinding.
-
-Parameters:
-- *Player*: The player to move.
-- *PathMap*: The path to use during pathfinding.
-- *Destination*: The destination to move the player to.
-</details>
-<details>
-<summary>PathfindAll</summary>
-
-Moves an array of players to the specified position by pathfinding.
-
-Parameters:
-- *Players*: The array of players to move.
-- *PathMap*: The path to use during pathfinding.
-- *Destination*: The destination to move the players to.
-</details>
-<details>
-<summary>StopPathfinding</summary>
-
-Stops pathfinding for the specified players.
-
-Parameters:
-- *Players*: The players that will stop pathfinding.
-</details>
-<details>
-<summary>IsPathfinding</summary>
-
-Checks if the target player is currently pathfinding.
-
-Parameters:
-- *Players*: The player to check.
-</details>
-<details>
-<summary>IsPathfindStuck</summary>
-
-Returns true if the specified player takes longer than expected to reach the next pathfind node.
-
-Parameters:
-- *Players*: The player to check.
-- *Speed Scalar*: The speed scalar of the player.
-</details>
-<details>
-<summary>FixPathfind</summary>
-
-Fixes pathfinding for a player by teleporting them to the next node. Use in conjunction with IsPathfindStuck().
-
-Parameters:
-- *Players*: The player to fix pathfinding for.
-</details>
 
 # Creating Pathmaps
 
 Pathmaps can be created to customize pathfinding.
 
-To start, import the workshop code `PJY86` and enable the map you want to create a pathmap for.
+To start, import the workshop code `VMV0Z` and enable the map you want to create a pathmap for.
 
 ## Controls
 
