@@ -1,52 +1,87 @@
+# Variables
+
 ## Defining variables
-### Outside of rules
+
+### Rule Level
+
+```C#
+globalvar define bossPlayer = null;
+playervar define trapLocation = Vector(0, 0, 0);
+
+globalvar MyClass varWithType = new MyClass();
 ```
-define globalvar bossPlayer = null;
-define playervar trapLocation = Vector(0, 0, 0);
-```
+
+Variables defined on the rule-level can be accessed with the root keyword. For example, `root.bossPlayer`.
+
 #### Setting player variables
-```
+
+```C#
 target = RandomValueInArray(AllPlayers());
 target.trapLocation = Vector(0, 0, 0);
 ```
+
 Arrays of players work too. The following will set every player's `myPlayerVariable` to 4.
-```
+
+```C#
 AllPlayers().myPlayerVariable = 4;
 ```
-### Inside rules and methods
-```
+
+If no player value is provided, Event Player is used by default. `myPlayerVariable = 4` is equivalent to `EventPlayer().myPlayerVariable = 4`.
+
+### Inside blocks
+
+```C#
 define myVar = 0;
+
+MyClass varWithType = new MyClass();
 ```
+
+Variables defined inside blocks cannot be used before the position they were defined at.
 
 ### Inside structs and classes
-Variables defined in classes or structs can have an accessor.
-```js
-define classVar = 0; // Private by default
+
+```C#
+define classVar = 0;
 public define anotherClassVar = 0;
+
+public MyClass varWithType = new MyClass();
 ```
 
-## Type variables
+Variables defined in classes or structs can have an accessor. If no accessor is provided, the variable will be private by default.
+
+### Parameters
+
+```C#
+method myMethod(define parameter, MyClass typeParameter)
+```
+
+## Variables with types
+
 Replace `define` with the name of your class or struct.
-```
-myClass globalvar classVar = null;
 
-rule: "Setup"
+```C#
+globalvar MyClass classVar = new MyClass();
+
+rule: "DoThing"
 {
-    classVar = new myClass();
+    classVar.objectMethod();
 }
 ```
 
-## Overriding workshop variables
-```
-define globalvar bossPlayer P = null; // This will use the global variable P in the workshop.
-define globalvar skillType S[0] = -1; // This will use the global variable S at index 0 in the workshop.
-```
-By default, all variables defined are stored in the global and player variable A.
+## Overriding Workshop ID
 
-Add this at the top of your file above the imports to override the variables that are used internally. Make sure `globalvar`, `buildervar`, and `class` are all different.
+Variables defined at the `rule level` and `inside blocks` can have an ID that will switch their order in the workshop. The following example will give the variable `myVar` the id `5`.
+
+```C#
+define myVar 5 = EventPlayer();
 ```
-usevar globalvar A; // Variable to store global variables.
-usevar playervar A; // Variable to store player variables.
-usevar buildervar B; // Global, used for constructing multidimensional arrays.
-usevar class C; // Global, stores classes.
+
+Variables cannot have an ID and be in the [extended collection](#extended-collection).
+
+## Extended Collection
+
+The extended collection extends the number of variables that can be used in the Overwatch Workshop by 1000, 128 to 1128. Variables defined at the [rule level](#rule-level), [inside blocks](#inside-blocks), and [parameters](#parameter) can be put in the extended collection. To add a variable to the extended collection, add the `!` symbol after defining the variable.
+
+```C#
+define myVar ! = EventPlayer();
 ```
