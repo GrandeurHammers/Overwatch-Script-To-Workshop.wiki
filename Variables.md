@@ -55,6 +55,15 @@ Variables defined in classes or structs can have an accessor. If no accessor is 
 method myMethod(define parameter, MyClass typeParameter)
 ```
 
+Parameters can additionally have workshop enum types (`Color`, `Effect`, etc.). Parameters with these types cannot be set to, but they can be used in method, macros, or constructors that use them.
+
+```C#
+method CreateMarker(define position, Color color)
+{
+    CreateEffect(AllPlayers, Effect.Sphere, color, position, 5, EffectRev.VisibleTo);
+}
+```
+
 ## Variables with types
 
 Replace `define` with the name of your class or struct.

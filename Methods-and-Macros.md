@@ -2,8 +2,11 @@ Methods and macros can be defined at the rule level or inside classes and struct
 
 Both methods and macros can take parameters and return a value. Methods can have a block, macros cannot. Macros do not generate any workshop actions, so unlike methods they can be used in conditions.
 
-### Method syntax
-```
+See [defining parameters](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/wiki/Variables#parameters) for more information about defining parameters.
+
+## Methods
+
+```C#
 method name()
 {
     return expr;
@@ -33,56 +36,24 @@ public recursive method name()
     return expr;
 }
 ```
-### Macro syntax
+
+If there are multiple return statements in a method, the return result will internally be stored as a variable.
+
+If there is just one return statements in a method, the method will directly return the expression. If the returned expression has potentially high server load usage, depending on how the method is used it may be a good idea to store the expression in a variable before returning.
+
+```C#
+define returnedValue = // ...high server-load expression
+return definedValue;
 ```
+
+## Macros
+
+```C#
 macro name(): expr;
 
 // With parameters
 macro name(define param, TypeName typeParam): expr;
-```
-### Example
 
-```
-rule: "Check If AI"
-Event.OngoingPlayer
-if (IsButtonHeld(EventPlayer(), Button.Interact))
-{
-	// Iterate through all players to check if they are an AI.
-	foreach (define player in AllPlayers())
-	{
-		define isAI = IsAI(player);
-		
-		// Send the message.
-		SmallMessage(EventPlayer(), <"Is <0> an AI: <1>", player, isAI>);
-		
-		Wait(2);
-	}
-}
-
-method IsAI(define player)
-{
-	define currentHero = HeroOf(player);
-	define heroSwap = Hero.Ana;
-	/*
-	Swap a player to Ana (Bastion if they are Ana), check if they are the new hero, then swap them back.
-	*/
-	
-	if (currentHero == Hero.Ana)
-	{
-		heroSwap = Hero.Bastion;
-	}
-
-	ForcePlayerHero(player, heroSwap);
-
-	define isAI = HeroOf(player) == currentHero;
-
-	ForcePlayerHero(player, currentHero);
-	StopForcingHero(player);
-	
-	return isAI;
-}
-```
-```
 macro Normal(define start, define end): RayCastHitNormal(start, end, null, null, true);
 ```
 
@@ -90,8 +61,9 @@ macro Normal(define start, define end): RayCastHitNormal(start, end, null, null,
 
 Methods with the `recursive` attribute can be called more than once in a stack.
 
-### Example
-```
+### Recursion Example
+
+```C#
 // This will output the following when a player presses interact:
 // forward 0
 // forward 1
