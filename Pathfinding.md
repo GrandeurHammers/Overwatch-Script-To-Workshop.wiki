@@ -2,8 +2,6 @@
 
 [Horizon Demo](https://www.youtube.com/watch?v=MXabjsMDmEs)
 
-Workshop import code: **SE2AG**
-
 | Method          | Type   | Description |
 |-----------------|--------|-------------|
 | Pathfind        | Object | Pathfinds a player to the specified destination. |
@@ -35,7 +33,7 @@ hanamura.PathfindAll(players, destination);
 
 Pathmaps can be created to customize pathfinding.
 
-To start, import the workshop code `VMV0Z` and enable the map you want to create a pathmap for.
+To start, import the workshop code `SE2AG` and enable the map you want to create a pathmap for.
 
 ## Controls
 
