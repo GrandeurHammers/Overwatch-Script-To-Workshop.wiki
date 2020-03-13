@@ -2,7 +2,7 @@
 
 [Horizon Demo](https://www.youtube.com/watch?v=MXabjsMDmEs)
 
-Workshop import code: **PPN5C**
+Workshop import code: **SE2AG**
 
 | Method          | Type   | Description |
 |-----------------|--------|-------------|
