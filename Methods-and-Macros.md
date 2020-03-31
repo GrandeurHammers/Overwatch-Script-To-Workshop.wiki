@@ -95,15 +95,15 @@ Methods with the `recursive` attribute can be called more than once in a stack.
 
 ### Inline recursive
 
-'inline-recursive' are recursive functions that are not stored in subroutines. The function continuation is handled directly in the action-set. This assigns an additional variable to store data used to continue execution at the correct spot in the action-set. If you are worried about [element count](Optimizing.md#element-count), consider making the function a subroutine.
+'inline-recursive' are recursive functions that are not stored in subroutines. The function continuation is handled directly in the action-set. This assigns an additional variable to store data used to continue execution at the correct spot in the action-set. If you are worried about [element count](Optimizing#element-count), consider making the function a subroutine.
 
 ### Variable stack
 
-Recursive functions store the parameter values as a stack, so it isn't a good idea to have recursive function's parameters in the [extended collection](Variables.md#extended-collection). This additionally applies to variables defined inside the recursive function.
+Recursive functions store the parameter values as a stack, so it isn't a good idea to have recursive function's parameters in the [extended collection](Variables#extended-collection). This additionally applies to variables defined inside the recursive function.
 
 ### Recursive virtual
 
-[Virtual](Classes.md#Class-Inheritance), recursive functions assigns an additional variable in order to store the object stack data. This applies to both inline-recursive and subroutine-recursive.
+[Virtual](Classes#Class-Inheritance), recursive functions assigns an additional variable in order to store the object stack data. This applies to both inline-recursive and subroutine-recursive.
 
 ### Recursion Example
 
@@ -168,7 +168,7 @@ Pros:
 Cons:
 
 - The `ref` attribute does not work with parameters.
-- Constant types such as `Color`, `EffectRev`, `Button`, [lambdas](Lambda.md), or strings with `ref` do not work with parameters.
+- Constant types such as `Color`, `EffectRev`, `Button`, [lambdas](Lambda), or strings with `ref` do not work with parameters.
 - Potential conflicts if the subroutine is called from multiple places at the same time.  
 This won't be an issue if you don't have any waits in your subroutine.
 
