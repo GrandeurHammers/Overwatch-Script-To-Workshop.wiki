@@ -11,7 +11,7 @@ rule: "My rule"
 ...
 ```
 
-You can import [custom game settings](Lobby-Settings.md) the same way, simply by writing `import "customGameSettings.json"`.
+You can import [custom game settings](Lobby-Settings) the same way, simply by writing `import "customGameSettings.json"`.
 
 Modules can be imported by preceeding the filename with `!`.
 
