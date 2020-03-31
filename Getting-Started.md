@@ -1,28 +1,46 @@
 # Getting started
 
-## Exporting your script to Overwatch
+To program in OSTW, you need to [install vscode](https://code.visualstudio.com/) and the 'Overwatch Script To Workshop' extension. Download the latest OSTW release from the [releases](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/releases), then set the `ostw.deltintegerPath` setting to the `deltinteger.exe` file path.
 
-If you are not using the vscode extension, drop your OSTW script into Deltinteger.exe. The script will be translated to workshop code which will be copied into your clipboard. 
+## The VSCode extension
 
-If you are using the vscode extension, it adds a channel in vscode's output tab with the compiled workshop code. This can easily be copied into Overwatch. Press `ctrl + shift + u` and open the `Workshop Code` tab. Click on the output window, press `ctrl + a` and copy the output to your clipboard.
+Settings:
 
-![Workshop Code Output](https://i.imgur.com/bB2kZcE.png)
+- `ostw.codelens.implements`: Determines if the implements code lens is shown.
+- `ostw.codelens.references`: Determines if the references code lens is shown.
+- `ostw.deltintegerPath`: The path to deltinteger.exe. Filling this field is required for OSTW to function.
+- `ostw.optimizeOutput`: Determines if the workshop output is optimized.
+- `ostw.outputLanguage`: The output language of the workshop code.
 
-If you already copied code into the workshop, click `Select All` then delete the rules. Open the variables menu and click `Reset To Defaults`.
+Commands:
 
-![Variables Menu Icon](https://i.imgur.com/92fUQKG.png)
-![Variables Menu](https://i.imgur.com/G5KKAHf.png)
+- `ostw.virtualDocumentOutput`: Create a panel for workshop code output.
 
-After it is copied, click the `Paste Rule` button in Overwatch.
+## Creating a script
 
-![Paste Rules Icon](https://i.imgur.com/Fd3HvK6.png)
+OSTW supports the following file types:
 
-### Installing the vscode extension
+- `.del`
+- `.ostw`
+- `.workshop`
 
-Install the extention from the vscode extension panel or the `overwatch-script-to-workshop.vsix` file from [releases](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/releases).
+Opening a file with any of these file types will automatically activate the vscode extension. Simply create a file then open it in vscode. You can press `ctrl+space` to get a list of all the functions and variables.
 
-![VSIX install](https://i.imgur.com/cwTBkNp.png)
+### Exporting your script to Overwatch
 
-Set the `ostw.deltintegerPath` setting to the `deltinteger.exe` executable.
+#### Copying the code
 
-You can press `ctrl+space` to get a list of all the methods.
+There are 2 ways you can copy the exported workshop code.
+
+- The vscode extension adds a channel in vscode's output tab with the compiled workshop code. This can easily be copied into Overwatch. Press `ctrl + shift + u` and open the `Workshop Code` tab. Click on the output window, press `ctrl + a` and copy the output to your clipboard.
+
+- Open the command palette (`ctrl+shift+p`) then running the `Overwatch Script To Workshop: Create a panel for workshop output` command will create a virtual document with syntax highlighting. Press `ctrl + a` and copy the code to your clipboard.
+
+#### Pasting the code
+
+If your code does not contain [custom game settings](Lobby-Settings.md), click the paste button in the workshop menu. If you have already pasted, somtimes you need to reset the variables before pasting (`edit variable names` > `RESET TO DEFAULTS`).
+
+
+If your code contains [custom game settings](Lobby-Settings.md), click the paste button next to the summary and description:
+
+![Lobby paste button](https://i.imgur.com/KRUbhhx.png)
