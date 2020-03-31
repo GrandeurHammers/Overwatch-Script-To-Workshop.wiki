@@ -1,4 +1,4 @@
-# Miscallaneous
+# Miscellaneous
 
 ## Importing files
 
