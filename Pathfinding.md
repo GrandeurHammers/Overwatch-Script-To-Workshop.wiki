@@ -2,6 +2,8 @@
 
 [Horizon Demo](https://www.youtube.com/watch?v=MXabjsMDmEs)
 
+Workshop import code: **PPN5C**
+
 | Method          | Type   | Description |
 |-----------------|--------|-------------|
 | Pathfind        | Object | Pathfinds a player to the specified destination. |
@@ -82,6 +84,7 @@ After completing your path map, press `Voice Line Up` to compile. This will disp
 <img src="https://i.imgur.com/AkarTpD.png"/>
 
 Save the copied data into a new file with the `.csv` extension. Drag and drop the `.csv` file into `Deltinteger.exe`. This will create the `.pathmap` file on the same directory as the `.csv` file. The resulting file should look something like this:
+
 ```xml
 <?xml version="1.0" encoding="utf-16"?>
 <PathMap>
@@ -112,16 +115,18 @@ Save the copied data into a new file with the `.csv` extension. Drag and drop th
   </Segments>
 </PathMap>
 ```
-Import the `.pathmap` file in your script to use.
-```C++
-import "C:/Users/HDdel/Desktop/csv.pathmap" as map;
+
+Create a Pathmap object using the file location of the pathmap to use.
+
+```js
+globalvar Pathmap map = new Pathmap("map.pathmap");
 
 rule: "Pathfind to cursor."
 Event.OngoingPlayer
 if (IsButtonHeld(EventPlayer(), Button.Interact))
 {
     PlayEffect(AllPlayers(), PlayEffect.BadExplosion, Color.Green, LookingAtSpot(), 0.25);
-    Pathfind(dummy, map, LookingAtSpot());
+    map.Pathfind(dummy, LookingAtSpot());
 }
 
 define playervar dummy;
