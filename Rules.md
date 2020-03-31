@@ -24,7 +24,7 @@ There are 11 different event types:
 | `OnPlayerJoin`   | Yes            | No              | No           |
 | `OnPlayerLeave`  | Yes            | No              | No           |
 
-In the workshop, there is a 12th event type called subroutines. See [subroutines](Methods-and-macros.md#Subroutines) for more information.
+In the workshop, there is a 12th event type called subroutines. See [subroutines](Methods-and-macros#Subroutines) for more information.
 
 ---
 
@@ -60,7 +60,7 @@ if (IsOnGround(EventPlayer()))
 
 ## Ordering rules
 
-In some cases, the order the rules matter. When multiple rules' conditions become true on the same frame, the rules will execute from top to bottom. By default, rules are printed in the order they are defined. However, this may be hard to track when you start [importing files](Importing-Files.md). To order rules, simply add a number after the rule's name. The rules will be ordered from the lowest to greatest number. By default, all rules have a sort order of 0. So `1` will put the rule after all other rules, and `-1` will put it before.
+In some cases, the order the rules matter. When multiple rules' conditions become true on the same frame, the rules will execute from top to bottom. By default, rules are printed in the order they are defined. However, this may be hard to track when you start [importing files](Importing-Files). To order rules, simply add a number after the rule's name. The rules will be ordered from the lowest to greatest number. By default, all rules have a sort order of 0. So `1` will put the rule after all other rules, and `-1` will put it before.
 
 ```c#
 rule: "Disable inspector" -1
@@ -72,4 +72,4 @@ rule: "Disable inspector" -1
 
 ---
 
-OSTW will internally add rules. If there are any [rule-level](Variables.md) or [static](Variables.md) variables that have an initial value, a rule called `Initial Global` or `Initial Player` will be created, depending on the context of the variable. [Pathfinding](Pathfinding.md) will also add rules. All internally added rules have a sort order of 0, but `Initial Global` and `Initial Player` takes precedence over other rules with a sort order of 0.
+OSTW will internally add rules. If there are any [rule-level](Variables) or [static](Variables) variables that have an initial value, a rule called `Initial Global` or `Initial Player` will be created, depending on the context of the variable. [Pathfinding](Pathfinding) will also add rules. All internally added rules have a sort order of 0, but `Initial Global` and `Initial Player` takes precedence over other rules with a sort order of 0.
