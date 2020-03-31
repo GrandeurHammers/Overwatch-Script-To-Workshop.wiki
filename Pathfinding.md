@@ -129,7 +129,7 @@ if (IsButtonHeld(EventPlayer(), Button.Interact))
     map.Pathfind(dummy, LookingAtSpot());
 }
 
-define playervar dummy;
+playervar define dummy;
 
 rule: "Create dummy"
 Event.OngoingPlayer
@@ -139,7 +139,7 @@ if (IsCommunicating(EventPlayer(), Communication.Acknowledge))
     dummy = LastCreatedEntity();
 }
 
-macro LookingAtSpot(): RayCastHitPosition(EyePosition(), Destination(EyePosition(), FacingDirectionOf(), 100), null, null, false);
+define LookingAtSpot(): RayCastHitPosition(EyePosition(), Destination(EyePosition(), FacingDirectionOf(), 100), null, null, false);
 ```
 
 ## Editing .pathmap files
