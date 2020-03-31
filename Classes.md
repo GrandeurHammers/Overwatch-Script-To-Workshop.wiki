@@ -102,7 +102,7 @@ class MyClass
 
 Variables, macros, and methods in classes can be marked as static. If a [subroutine](Methods-and-macros#subroutines) function in a class does not need to use any of the object variables or methods, it may be a good idea to mark the subroutine as static so the object does not need to be stored.
 
-Static variables function the same as global [rule-level variables](Variables.md#rule-level-variables), except the variables are accessed with the class name followed by the variable name.
+Static variables function the same as global [rule-level variables](Variables#rule-level-variables), except the variables are accessed with the class name followed by the variable name.
 
 ## Class Inheritance
 
@@ -259,12 +259,12 @@ A class can extend a class already extending another class. For example, you cou
 
 Notes about virtual functions:
 
-- Calling virtual functions will write all potential overriding methods into the current rule's action-set. It is recommended to have virtual functions be [subroutines](Methods-and-macros.md#subroutines), which will allow the function to only have one instance, vastly reducing the [element count](Optimizing.md#element-count).
+- Calling virtual functions will write all potential overriding methods into the current rule's action-set. It is recommended to have virtual functions be [subroutines](Methods-and-macros#subroutines), which will allow the function to only have one instance, vastly reducing the [element count](Optimizing#element-count).
 
-- Virtual [subroutines](Methods-and-macros.md#subroutines) will put the actions of the overriding functions into the subroutine.
+- Virtual [subroutines](Methods-and-macros#subroutines) will put the actions of the overriding functions into the subroutine.
 
-- Virtual, [inline recursive](Methods-and-macros.md#Inline-recursive) functions will write all potential function overrides into the action-set.
+- Virtual, [inline recursive](Methods-and-macros#Inline-recursive) functions will write all potential function overrides into the action-set.
 
-- Virtual, recursive functions (both [inline](Methods-and-macros.md#Inline-recursive) and [subroutine recursive](Methods-and-macros.md#recursive-subroutine)) will assign a [whole workshop variable](Variables.md) to store the object stack data. The object stack is used to determine which virtual function to run if it is called recursively.
+- Virtual, recursive functions (both [inline](Methods-and-macros#Inline-recursive) and [subroutine recursive](Methods-and-macros#recursive-subroutine)) will assign a [whole workshop variable](Variables) to store the object stack data. The object stack is used to determine which virtual function to run if it is called recursively.
 
-- [Macros](Methods-and-macros.md#macros) cannot be virtual.
+- [Macros](Methods-and-macros#macros) cannot be virtual.
