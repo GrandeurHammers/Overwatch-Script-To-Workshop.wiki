@@ -187,3 +187,12 @@ void Subroutine() playervar "My Subroutine!"
 {
 }
 ```
+
+---
+
+Subroutines can be called asynchronously.
+
+```js
+async MySubroutine(); // If the subroutine is already executing in the current global or player context, it will be restarted.
+async! MySubroutine(); // Adding ! will do nothing if it is already executing.
+```
