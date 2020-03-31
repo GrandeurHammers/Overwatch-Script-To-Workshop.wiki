@@ -91,7 +91,7 @@ Methods with the `recursive` attribute can be called more than once in a stack.
 
 ### Recursive subroutine
 
-[Subroutines](#subroutines) do not require the `recursive` attribute in order to call itself, but variable stacks will not be handled, potentially causing problems with parameters and variables defined in the subroutine.
+[Subroutines](#subroutines) do not require the `recursive` attribute in order to call itself, but variable stacks will not be handled, potentially causing problems with parameters and variables defined in the subroutine. Add the `recursive` attribute to your subroutine in order to handle the variable stacks.
 
 ### Inline recursive
 
