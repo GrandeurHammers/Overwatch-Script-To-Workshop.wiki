@@ -1,6 +1,12 @@
+# Loops
+
+If you get the `Server closed due to excessive server load` error, you may have a infinite loop with no waits.
+
 ## for
+
 The `for`'s block or statement will execute while the expression evaluates to true. After every loop, the iterator will update.
-```
+
+```c#
 for (define i = 0; i < CountOf(AllPlayers()); i++)
 {
     define teamID = RandomInteger(0, 4);
@@ -11,9 +17,29 @@ for (define i = 0; i < CountOf(AllPlayers()); i++)
 }
 ```
 
-## foreach
-`foreach` will iterate through each value in an array.
+## auto-for
+
+This `for` variant uses the workshop's `For()` action rather than a while loop.
+
+When the `for` runs, the variable will be set to the initial `start` expression. After each iteration, the `step` expression is added to the variable. Iteration will stop when the variable exceeds `end`.
+
+It will have less output elements than a normal `for`.
+However, this for variant requires an entire variable. Variables in the extended collection will not work. Additional conditions also do not work, you can only input a number
+where the variable will stop counting.
+
+```C#
+// Creates a variable that can only be accessed inside the for.
+for (define = start; end; step) { ... }
+
+// Uses an already existing variable.
+for (var = start; end; step) { ... }
 ```
+
+## foreach
+
+`foreach` will iterate through each value in an array.
+
+```c#
 define radius = 8;
 
 define locations = [Vector(56.64, 21.00, -67.14), Vector(50.46, 9.15, -92.95), Vector(30.00, 14.00, -77.91), Vector(82.59, 12.68, -88.21)];
@@ -24,35 +50,10 @@ for (define loc in locations)
 }
 ```
 
-`foreach` takes an optional repeater parameter. It makes the `foreach` faster, but uses more actions. For example:
-```
-rule: "Repeater test."
-Event.OngoingPlayer 
-if (IsButtonHeld(EventPlayer(), Button.Interact))
-{
-    define start = TotalTimeElapsed();    
-    foreach 5 (define player in AllPlayers()) // 5 is the repeater count
-    {
-        SmallMessage(player, "hello!");
-    }
-    define finished = TotalTimeElapsed();
-    SmallMessage(EventPlayer(), <"time finished: <0>", finished - start>);
-}
-```
-
-| Repeater count  | Time to Complete | Actions |
-| --------------- | ---------------- | ------- |
-| 1               | 19 ms            | 12      |
-| 2               | 10 ms            | 14      |
-| 3               | 6 ms             | 16      |
-| 4               | 5 ms             | 18      |
-| 5               | 3 ms             | 20      |
-
-The number of actions scale with the number of statements in the `foreach`.
-
 ## while
+
 The `while`'s block or statement will execute while the expression evaluates to true.
-```
+```c#
 while (scanning)
 {
     if (AngleOfVectors(cameraPos, cameraLookingAt, targetPlayer) < 45)
