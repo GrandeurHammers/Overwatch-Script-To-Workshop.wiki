@@ -1,6 +1,6 @@
 # Lambda
 
-In the workshop, colors cannot be stored. The example below allows different components of a project to store colors using the `StoreColor` [enum](Enums.md) then use `ConvertColorToRaw` to convert the `StoreColor` to the workshop constant `Color`.
+In the workshop, colors cannot be stored. The example below allows different components of a project to store colors using the `StoreColor` [enum](Enums) then use `ConvertColorToRaw` to convert the `StoreColor` to the workshop constant `Color`.
 
 ```c#
 rule: "Make Effect"
