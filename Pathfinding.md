@@ -51,7 +51,6 @@ To start, import the workshop code `SE2AG` and enable the map you want to create
 | `Voice Line Right`              | Connect selected segments as path.            |
 | `Voice Line Left`               | Only connects all segments to first selected. |
 | `Voice Line Up`                 | Compile Pathmap.                              |
-| `Hello`                         | Update shown nodes.                           |
 
 ## Creating the path
 Pathfinding will move between the nodes. If 2 nodes are connected by a segment, pathfinding will move between them. Press `Ultimate` to create some nodes.
@@ -75,9 +74,6 @@ Press `Ability 1 (Shift)` to toggle the next segment's attribute. The "Attribute
 One-way nodes will have a purple marker indicating the direction it is going.
 
 <img src="https://i.imgur.com/JIPBald.png">
-
----
-Because of the limited amount of effects that can be shown, only some nodes are shown at a time. Press `Hello` to update the nodes shown around you.
 
 ## Compiling
 After completing your path map, press `Voice Line Up` to compile. This will display 2 messages: `Compiling...` followed by `Compile Finished!`. Open the inspector and click `copy current CSV values` on the `GLOBAL` variable target. Due to a workshop bug, sometimes CSV values won't update unless you scroll the current action number slider.
