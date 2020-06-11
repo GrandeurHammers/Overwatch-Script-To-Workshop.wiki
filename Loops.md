@@ -1,6 +1,6 @@
 # Loops
 
-If you get the `Server closed due to excessive server load` error, you may have a infinite loop with no waits.
+If you get the `Server closed due to excessive server load` error, you may have an infinite loop with no waits.
 
 ## for
 
@@ -44,7 +44,7 @@ define radius = 8;
 
 define locations = [Vector(56.64, 21.00, -67.14), Vector(50.46, 9.15, -92.95), Vector(30.00, 14.00, -77.91), Vector(82.59, 12.68, -88.21)];
 
-for (define loc in locations)
+foreach (define loc in locations)
 {
     CreateEffect(AllPlayers(), Effect.Sphere, Color.Red, loc, radius, EffectRev.VisibleTo);
 }
