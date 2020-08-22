@@ -76,3 +76,8 @@ switch (currentMode)
         break;
 }
 ```
+## Strings
+
+Custom strings are declared like `"My String"`, and localized strings are declared like `@"hello"`.
+
+Formatting strings are declared as `<"My String: <0> <1>", expr0, expr1>` and `<@"Hello: <0> <1>", expr0, expr1>`. While the workshop only supports 3 formats (`{0}`, `{1}`, and `{2}`) OSTW does not have a limit.
