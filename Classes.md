@@ -266,5 +266,3 @@ Notes about virtual functions:
 - Virtual, [inline recursive](Methods-and-macros#Inline-recursive) functions will write all potential function overrides into the action-set.
 
 - Virtual, recursive functions (both [inline](Methods-and-macros#Inline-recursive) and [subroutine recursive](Methods-and-macros#recursive-subroutine)) will assign a [whole workshop variable](Variables) to store the object stack data. The object stack is used to determine which virtual function to run if it is called recursively.
-
-- [Macros](Methods-and-macros#macros) cannot be virtual.
