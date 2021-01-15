@@ -38,3 +38,5 @@ Additionally:
 - Just type `\n` at the point you want to add a newline. `Like\nThis`
 ### What are `_extendedPlayerCollection` and `_extendedGlobalCollection`?
 - These are OSTW's tool that allow you to store more than 128 variables (the limit in workshop). They utilize arrays. To read more go here: [Variables](Variables#extended-collection)
+### What are `_object_variable_1/2/3`?
+- This is how OSTW lets you pass classes as references. Each class instance is stored as an ID, which is used to index into those arrays depending on what property you access. For more info, read here: [Debugging Class Variables] (Classes#debugging-class-variables)
