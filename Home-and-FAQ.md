@@ -25,3 +25,16 @@ Additionally:
 - [Pathfinding](Pathfinding)
 - [Switch](Miscellaneous#switch)
 - [Inspector](Debugger)
+
+
+
+
+
+# FAQ
+
+### How do I define subroutines?
+- [Methods, macros and subroutines](Methods,-Macros-and-Subroutines#subroutines)
+### How do I add newlines to strings?
+- Just type `\n` at the point you want to add a newline. `Like\nThis`
+### What are `_extendedPlayerCollection` and `_extendedGlobalCollection`?
+- These are OSTW's tool that allow you to store more than 128 variables (the limit in workshop). They utilize arrays. To read more go here: [Variables](Variables#extended-collection)
