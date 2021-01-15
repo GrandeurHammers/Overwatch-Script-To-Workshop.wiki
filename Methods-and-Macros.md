@@ -69,9 +69,9 @@ define Normal(define start, define end): RayCastHitNormal(start, end, null, null
 
 ## Parameters
 
-Parameters can have workshop enum types (`Color`, `Effect`, etc.). Parameters with these types cannot be set to, but they can be used in method, macros, or constructors that use them.
+Parameters can have workshop enum types (`HudTextRev`, `Effect`, etc.). Parameters with these types cannot be set to, but they can be used in method, macros, or constructors that use them.
 
-By default, non-constant-type parameters have a variable assigned to them. Adding the `ref` attribute will make calling the parameter directly use the provided expression. The `ref` attribute cannot be used in subroutines. This makes it string parameters possible.
+By default, non-constant-type parameters have a variable assigned to them. Adding the `ref` attribute will make calling the parameter directly use the provided expression. The `ref` attribute cannot be used in subroutines.
 
 ```C#
 void MakeHelpText(Icon icon, ref define text)
@@ -168,7 +168,7 @@ Pros:
 Cons:
 
 - The `ref` attribute does not work with parameters.
-- Constant types such as `Color`, `EffectRev`, `Button`, [lambdas](Lambda), or strings with `ref` do not work with parameters.
+- Constant types such as `Effect`, `EffectRev`, `HudTextRev`, or [lambdas](Lambda) do not work with parameters.
 - Potential conflicts if the subroutine is called from multiple places at the same time.  
 This won't be an issue if you don't have any waits in your subroutine.
 
