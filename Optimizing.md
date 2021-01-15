@@ -2,8 +2,9 @@
 
 ## Element count
 
-Overwatch has an element count of 20,000. Each action, condition, and rule will add elements. If the `ostw.codelens.elementCount` setting is set to true in vscode, the amount of elements a rule generates is shown above the rule. The status bar of vscode will show the total amount of elements used in the project (marked by the red arrow).
+Overwatch has an element count of 32,000. Each action, condition, and rule will add elements. If the `ostw.codelens.elementCount` setting is set to true in vscode, the amount of elements a rule generates is shown above the rule. The status bar of vscode will show the total amount of elements used in the project (marked by the red arrow).
 
+Note this screenshot was taken when the element count was only 20,000.  
 ![Element count info](https://i.imgur.com/Z78t3rD.png);
 
 ### How elements are counted
