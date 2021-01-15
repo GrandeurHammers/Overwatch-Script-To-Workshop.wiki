@@ -1,6 +1,6 @@
 # Lambda
 
-In the workshop, colors cannot be stored. The example below allows different components of a project to store colors using the `StoreColor` [enum](Enums) then use `ConvertColorToRaw` to convert the `StoreColor` to the workshop constant `Color`.
+In the workshop, EffectRev (and other similar values) cannot be stored. The example below allows different components of a project to store EffectRevs using the `StoreEffectRev` [enum](Enums) then use `ConvertRevToRaw` to convert the `StoreEffectRev` to the workshop constant `EffectRev`.
 
 ```c#
 rule: "Make Effect"
@@ -8,44 +8,38 @@ Event.OngoingPlayer
 if (IsButtonHeld(EventPlayer(), Button.Interact))
 {
     // Get a random color.
-    StoreColor randomColor = <StoreColor>RandomInteger(0, 12);
+    StoreEffectRev randomRev = <StoreEffectRev>RandomInteger(0, 12);
 
     // Create the effect.
-    ConvertColorToRaw(randomColor, (Color color) => {
-        CreateEffect(AllPlayers(), Effect.Sphere, color, EyePosition(EventPlayer()), 1, EffectRev.VisibleTo);
+    ConvertRevToRaw(randomRev, (EffectRev rev) => {
+        CreateEffect(AllPlayers(), Effect.Sphere, Color.White, EyePosition(EventPlayer()), 1, rev);
     });
 }
 
-void ConvertColorToRaw(ref StoreColor color, BlockLambda<Color> make)
+void ConvertRevToRaw(ref StoreEffectRev rev, BlockLambda<EffectRev> make)
 {
-    // Convert StoreColor to the workshop constant Color.
-    switch (color)
+    // Convert StoreEffectRev to the workshop constant EffectRev.
+    switch (rev)
     {
-        case StoreColor.Aqua:      make.Invoke(Color.Aqua); break;
-        case StoreColor.Blue:      make.Invoke(Color.Blue); break;
-        case StoreColor.Green:     make.Invoke(Color.Green); break;
-        case StoreColor.LimeGreen: make.Invoke(Color.LimeGreen); break;
-        case StoreColor.Orange:    make.Invoke(Color.Orange); break;
-        case StoreColor.Purple:    make.Invoke(Color.Purple); break;
-        case StoreColor.Red:       make.Invoke(Color.Red); break;
-        case StoreColor.SkyBlue:   make.Invoke(Color.SkyBlue); break;
-        case StoreColor.Team1:     make.Invoke(Color.Team1); break;
-        case StoreColor.Team2:     make.Invoke(Color.Team2); break;
-        case StoreColor.Turquoise: make.Invoke(Color.Turquoise); break;
-        case StoreColor.White:     make.Invoke(Color.White); break;
-        case StoreColor.Yellow:    make.Invoke(Color.Yellow); break;
+        case StoreEffectRev.VisibleToPositionAndColor:      make.Invoke(EffectRev.VisibleToPositionAndColor); break;
+        case StoreEffectRev.VisibleToAndPosition:           make.Invoke(EffectRev.VisibleToAndPosition); break;
+        case StoreEffectRev.Position:                       make.Invoke(EffectRev.Position); break;
+        case StoreEffectRev.PositionAndColor:               make.Invoke(EffectRev.PositionAndColor); break;
+        case StoreEffectRev.VisibleToAndColor:              make.Invoke(EffectRev.VisibleToAndColor); break;
+        case StoreEffectRev.Color:                          make.Invoke(EffectRev.Color); break;
+        //...
     }
 }
 
-enum StoreColor
+enum StoreEffectRev
 {
-    Aqua, Blue, Green, LimeGreen, Orange, Purple, Red, SkyBlue, Team1, Team2, Turquoise, White, Yellow
+    VisibleToPositionAndColor, VisibleToAndPosition, Position, PositionAndColor, VisibleToAndColor, Color
 }
 ```
 
-The 3 lambda types `BlockLambda`, `ValueLambda`, and `MacroLambda` can all be executed by running the `Invoke` method. The amount of parameters `Invoke` requires depends on how many parameters the type is defined with. For the example above, `BlockLambda<Color>` takes one parameter of type `Color`. More parameter types can be added by seperating the types with commas, for example: `BlockLambda<define, Effect, Color>`.
+The 3 lambda types `BlockLambda`, `ValueLambda`, and `MacroLambda` can all be executed by running the `Invoke` method. The amount of parameters `Invoke` requires depends on how many parameters the type is defined with. For the example above, `BlockLambda<EffectRev>` takes one parameter of type `EffectRev`. More parameter types can be added by separating the types with commas, for example: `BlockLambda<define, Effect, EffectRev>`.
 
-Lambdas are constant types. This means that variables with any of the lambda types cannot be changed, similarly to workshop constants like `Color`. If this is something you need to do, consider using the [listener pattern](#alternate-listener-pattern) instead of lambdas.
+Lambdas are constant types. This means that variables with any of the lambda types cannot be changed, similarly to workshop constants like `EffectRev`. If this is something you need to do, consider using the [listener pattern](#alternate-listener-pattern) instead of lambdas.
 
 ---
 
