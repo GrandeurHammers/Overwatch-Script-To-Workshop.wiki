@@ -261,6 +261,8 @@ Notes about virtual functions:
 
 - Calling virtual functions will write all potential overriding methods into the current rule's action-set. It is recommended to have virtual functions be [subroutines](Methods-and-macros#subroutines), which will allow the function to only have one instance, vastly reducing the [element count](Optimizing#element-count).
 
+- Virtual [macros](Methods-and-macros#macros) will optimize away when the concrete type is known, but when only the base type is known all of the values will be put into the final use as an array.
+
 - Virtual [subroutines](Methods-and-macros#subroutines) will put the actions of the overriding functions into the subroutine.
 
 - Virtual, [inline recursive](Methods-and-macros#Inline-recursive) functions will write all potential function overrides into the action-set.
