@@ -70,9 +70,9 @@ DeathZone[] inRange = FilteredArray(deathZoneArray, DistanceBetween(<DeathZone>A
 
 ## Class Memory Handling
 
-A maximum of 1000 classes can be allocated at a time.
+A maximum of 999 classes can be allocated at a time.
 
-The `delete` keyword is used to free memory when a class object is done being used. `delete` does not need to be used with structs.
+The `delete` keyword is used to free memory when a class object is done being used. `delete` does not need to be used with structs. (structs are an experimental feature and are not yet available in OSTW 2.0)
 
 ```js
 delete(zone);
